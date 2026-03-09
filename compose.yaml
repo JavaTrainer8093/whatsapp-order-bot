@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: whatsapp-order-postgres
+    environment:
+      POSTGRES_DB: whatsapp_orders
+      POSTGRES_USER: whatsapp_user
+      POSTGRES_PASSWORD: whatsapp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  bot:
+    build:
+      context: ./bot
+    container_name: whatsapp-order-bot
+    environment:
+      # When the backend runs on your host machine (IntelliJ/Gradle), Docker can reach it via host.docker.internal on Windows/Mac.
+      BOT_API_URL: ${BOT_API_URL:-http://host.docker.internal:8080}
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
