@@ -38,3 +38,4 @@ out/
 node_modules/
 .env
 bot/.env
+bot/.wwebjs_auth/

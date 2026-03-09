@@ -32,6 +32,9 @@ public class Order {
     @Column(name = "item_name", nullable = false)
     private String itemName;
 
+    @Column(name = "table_number")
+    private Integer tableNumber;
+
     @Column(nullable = false)
     private Integer quantity;
 
